@@ -47,7 +47,7 @@ const stages=[
 const TOTAL_STAGES=stages.length;
 function progressPct(){return Math.min(100,Math.max(0,Math.round((S.stage/TOTAL_STAGES)*100)))}
 function lockCard(t,m,to,b){layout(`<div class="card" style="max-width:600px;margin:auto;text-align:center"><div style="font-size:48px">🔒</div><h2>${t}</h2><p>${m}</p><button class="cta" onclick="nav('${to}')">${b}</button></div>`)}
-function syncLocks(){document.querySelectorAll(".nav button").forEach(x=>{const lk=(x.dataset.p==="video"&&!S.preDone)||(x.dataset.p==="post"&&!S.videoDone);if(x.dataset.l===undefined)x.dataset.l=x.textContent;x.textContent=(lk?"🔒 ":"")+x.dataset.l;x.classList.toggle("locked",lk)})}
+function syncLocks(){document.querySelectorAll(".nav button").forEach(x=>{const lk=((x.dataset.p==="video"||x.dataset.p==="learn")&&!S.preDone)||(x.dataset.p==="post"&&!S.videoDone);if(x.dataset.l===undefined)x.dataset.l=x.textContent;x.textContent=(lk?"🔒 ":"")+x.dataset.l;x.classList.toggle("locked",lk)})}
 function nav(p){S.page=p;document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("on",x.dataset.p===p));render();syncLocks()}
 function layout(x){document.getElementById("main").innerHTML=x}
 function home(){
@@ -97,7 +97,7 @@ function stage(i){
   layout(`<div class="title"><button class="cta alt" onclick="nav('journey')">رجوع →</button><h2>${stages[i][0]} ${stages[i][1]}</h2></div>${b}`)}
 function feedback(el,ok){el.classList.add(ok?"correct":"wrong");document.getElementById("fb").innerHTML=ok?"✅ أحسنت!":"❌ حاول مرة أخرى.";if(ok)S.stars++}
 function done(i){if(i===S.stage){S.stage=Math.min(5,S.stage+1);localStorage.setItem("ia_stage",S.stage);journey();}}
-function learn(){layout(`<div class="title"><h2>ركن التعلّم</h2></div><section class="grid">${[
+function learn(){if(!S.preDone){lockCard("ركن التعلّم لسه مقفول","الأول جاوب على الاختبار القبلي، ولما تخلص اضغط على زر \"خلصت الاختبار القبلي\"، وبعدها ركن التعلّم هيفتح مع الفيديو.","pre","روح للاختبار القبلي ←");return}layout(`<div class="title"><h2>ركن التعلّم</h2></div><section class="grid">${[
 ["🫁","ما هي حساسية الصدر؟",`<div class="learning-text">
 <p>حساسية الصدر هي مرض يصيب المجاري الهوائية (الشعب الهوائية) في الرئتين.</p>
 <h4>ماذا يحدث أثناء نوبة حساسية الصدر؟</h4>
