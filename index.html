@@ -200,6 +200,7 @@ function finishPre(){S.preDone=true;localStorage.setItem("ia_preDone","1");nav("
 function finishPost(){certificate()}
 function video(){
  if(needName())return;
+ if(!S.preDone){layout(`<div class="card" style="max-width:600px;margin:auto;text-align:center"><div style="font-size:48px">🔒</div><h2>الفيديو لسه مقفول</h2><p>الأول جاوب على الاختبار القبلي، ولما تخلص اضغط على زر "خلصت الاختبار القبلي"، وبعدها الفيديو هيفتح.</p><button class="cta" onclick="nav('pre')">روح للاختبار القبلي ←</button></div>`);return}
  if(!_vid)_vid="video.mp4";
  layout(`<div class="title"><h2>🎬 شاهد الفيديو مع سعيد</h2></div><div class="card" style="text-align:center"><video controls playsinline style="width:100%;max-width:900px;border-radius:16px" src="${_vid}"></video><p>لما تخلص الفيديو، تعلّم أكتر من قسم "تعلّم"، وبعدين اعمل الاختبار البعدي.</p><button class="cta alt" onclick="nav('learn')">تعلّم أكتر</button> <button class="cta" onclick="nav('post')">الاختبار البعدي ←</button></div>`)
 }
