@@ -184,7 +184,10 @@ function render(){({home,pre,learn,journey,post,ai}[S.page]||home)()}
 document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>nav(b.dataset.p));
 S.stage=Math.min(TOTAL_STAGES,Math.max(0,Number(localStorage.getItem("ia_stage")||0)));S.stars=Number(localStorage.getItem("ia_stars")||0);S.childName=localStorage.getItem("ia_childName")||"";
 
-const FORM_URL="https://docs.google.com/forms/d/e/1FAIpQLSchlfDTAyhUGVU6MSuy-_q0S4ZjOhOnmkCs3PtCA1oMxvZTAQ/viewform";
+const PRE_FORM_URL="https://docs.google.com/forms/d/e/1FAIpQLSchlfDTAyhUGVU6MSuy-_q0S4ZjOhOnmkCs3PtCA1oMxvZTAQ/viewform";
+const POST_FORM_URL="https://docs.google.com/forms/d/e/1FAIpQLSd90hGWVsG7q0oaOHlNp5dj1yufsS-IZLG7jrgHnFtW6TK__A/viewform";
+const FORM_ENTRY={pre:{name:"572594355",age:"1470811397",test:"1946528540"},post:{name:"572594355",age:"1470811397",test:"1946528540"}};
+function formUrl(kind,prefill){const post=kind==="post";const base=post?POST_FORM_URL:PRE_FORM_URL;if(!prefill)return base;const e=FORM_ENTRY[kind]||{};const ok=v=>v&&!/^__/.test(v);const parts=[];if(ok(e.test))parts.push("entry."+e.test+"="+encodeURIComponent(post?"بعدي":"قبلي"));if(ok(e.age))parts.push("entry."+e.age+"="+encodeURIComponent(S.age||""));if(ok(e.name))parts.push("entry."+e.name+"="+encodeURIComponent(S.childName||""));return base+"?embedded=true&usp=pp_url"+(parts.length?"&"+parts.join("&"):"")}
 function b64blob(id,type){const t=document.getElementById(id).textContent.trim();const bin=atob(t);const a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return URL.createObjectURL(new Blob([a],{type}))}
 let _vid=null,_pdf=null;
 function needName(){if(S.childName&&S.age)return false;layout(`<div class="card" style="max-width:600px;margin:auto;text-align:center"><h2>الأول نتعرف عليك 😊</h2><p>اكتب اسمك وسنّك من الصفحة الرئيسية.</p><button class="cta" onclick="nav('home')">الرئيسية</button></div>`);return true}
@@ -193,8 +196,8 @@ function formPage(kind){
  const post=kind==="post";
  layout(`<div class="title"><h2>📝 ${post?"الاختبار البعدي":"الاختبار القبلي"}</h2><span class="pill">${safe(S.childName)} • ${S.age} سنة</span></div>
  <div class="card"><p>${post?"جاوب على الأسئلة تاني بعد ما اتعلمت. لما تخلص اضغط الزر اللي تحت.":"جاوب على الأسئلة دي قبل ما نبدأ. مفيش مشكلة لو مش عارف، جاوب بأقصى ما تعرفه."}</p>
- <iframe src="${FORM_URL}?embedded=true&usp=pp_url&entry.1946528540=${encodeURIComponent(post?"بعدي":"قبلي")}&entry.1470811397=${S.age}&entry.572594355=${encodeURIComponent(S.childName||"")}" style="width:100%;height:70vh;min-height:520px;border:1px solid #dbeaf4;border-radius:14px" loading="lazy">جاري التحميل…</iframe>
- <p style="margin:10px 0"><a href="${FORM_URL}" target="_blank" rel="noopener">لو الاختبار مش ظاهر، افتحه من هنا</a></p>
+ <iframe src="${formUrl(kind,true)}" style="width:100%;height:70vh;min-height:520px;border:1px solid #dbeaf4;border-radius:14px" loading="lazy">جاري التحميل…</iframe>
+ <p style="margin:10px 0"><a href="${formUrl(kind,false)}" target="_blank" rel="noopener">لو الاختبار مش ظاهر، افتحه من هنا</a></p>
  <button class="cta" onclick="${post?"finishPost()":"finishPre()"}">${post?"خلصت الاختبار 🎉":"خلصت الاختبار القبلي ←"}</button></div>`)
 }
 function pre(){formPage("pre")}
